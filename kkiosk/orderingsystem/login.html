@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Kiosk Ordering System</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        <img src="image/ptclog-removebg-preview.png" class="logo">
+        <h1>Pateros Technological College</h1>
+    </div>
+</header>
+
+<div class="main-box fade-in">
+
+    <div class="form-box">
+
+        <label>Username:</label>
+        <input id="loginUsername" type="text" placeholder="Enter your username" required>
+
+        <label>Password:</label>
+        <input id="loginPass" type="password" placeholder="Enter your password" required>
+
+        <button class="btn" onclick="login()">Login</button>
+
+        <div class="register-box">
+            <p>Don’t have an account?</p>
+            <a href="register.html" class="register-link">Register Here</a>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    © 2025 Kiosk | School Supply Ordering System
+</footer>
+
+<script>
+function login() {
+    let username = document.getElementById("loginUsername").value;
+    let pass = document.getElementById("loginPass").value;
+
+    let rUsername = localStorage.getItem("regUsername");
+    let rPass = localStorage.getItem("regPass");
+
+    if (!username || !pass) {
+        alert("Please fill out all fields.");
+        return;
+    }
+
+    if (username === rUsername && pass === rPass) {
+
+        // CREATE ACTIVE USER SESSION
+        localStorage.setItem("userName", localStorage.getItem("regName"));
+        localStorage.setItem("userID", localStorage.getItem("regID"));
+        localStorage.setItem("userEmail", localStorage.getItem("regEmail"));
+        localStorage.setItem("userContact", localStorage.getItem("regContact"));
+
+        alert("Login successful!");
+        window.location.href = "profile.html";
+    } else {
+        alert("Incorrect username or password!");
+    }
+}
+</script>
+
+</body>
+</html>
